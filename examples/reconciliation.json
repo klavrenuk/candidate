@@ -1,0 +1,9 @@
+{
+  "shipmentId": "SHP-001",
+  "status": "reconciled",
+  "items": [
+    { "sku": "CAP-03", "expected": 0, "accepted": 3, "delta": 3 },
+    { "sku": "HOODIE-02", "expected": 2, "accepted": 0, "delta": -2 },
+    { "sku": "TSHIRT-01", "expected": 4, "accepted": 3, "delta": -1 }
+  ]
+}

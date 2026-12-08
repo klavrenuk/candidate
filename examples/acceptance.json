@@ -1,0 +1,7 @@
+{
+  "items": [
+    { "sku": "TSHIRT-01", "quantity": 2 },
+    { "sku": "TSHIRT-01", "quantity": 1 },
+    { "sku": "CAP-03", "quantity": 3 }
+  ]
+}
