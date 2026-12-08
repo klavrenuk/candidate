@@ -147,6 +147,33 @@ test("неизвестный артикул с нулевым количеств
   });
 });
 
+test("регистр артикула значим", async () => {
+  await withApp(async (app) => {
+    const response = await putAcceptance(app, [{ sku: "tshirt-01", quantity: 1 }]);
+    assert.equal(response.statusCode, 200);
+    assert.deepEqual(response.json().items, [
+      { sku: "HOODIE-02", expected: 2, accepted: 0, delta: -2 },
+      { sku: "TSHIRT-01", expected: 4, accepted: 0, delta: -4 },
+      { sku: "tshirt-01", expected: 0, accepted: 1, delta: 1 },
+    ]);
+  });
+});
+
+test("принятое количество на границе safe integer сохраняется", async () => {
+  await withApp(async (app) => {
+    const response = await putAcceptance(app, [{ sku: "CAP-03", quantity: Number.MAX_SAFE_INTEGER }]);
+    assert.equal(response.statusCode, 200);
+    const cap = {
+      sku: "CAP-03",
+      expected: 0,
+      accepted: Number.MAX_SAFE_INTEGER,
+      delta: Number.MAX_SAFE_INTEGER,
+    };
+    assert.deepEqual(response.json().items[0], cap);
+    assert.deepEqual((await getReconciliation(app)).json().items[0], cap);
+  });
+});
+
 test("некорректное тело возвращает 400 с полем и строкой", async () => {
   await withApp(async (app) => {
     const scenarios: Array<{ body: unknown; field: string; row?: number }> = [
